@@ -1,0 +1,245 @@
+Hi all,
+
+Ahead of our requirements meeting on [date / time], this email walks through the proposed Nostos Radio 100.6 mobile app, screen by screen: 21 screens and 117 requirements, each with an ID, a proposed priority and the decisions needed. Please note comments against the IDs (for example LIVE-06).
+
+Screenshots are design mock-ups with placeholder content (see the HTML version of this email for the images).
+Priority: Must = needed in first release, Should = if time allows, Could = nice to have (proposals for discussion).
+
+SUGGESTED AGENDA
+   10 min  Vision, audience and success measures
+   30 min  Walkthrough of MVP screens 01 to 10, 15, 17 to 21
+   15 min  Phase 2 screens: 11 to 14 and 16
+   20 min  Cross-cutting requirements and decisions
+    5 min  Next steps and owners
+
+SCREEN-BY-SCREEN REQUIREMENTS
+
+Screen 01 - Launch / Splash [MVP]
+  Brand moment while the app initialises.
+  SPL-01 [Must] Show the logo and the "Listen Live · On Demand" tagline during start-up.
+  SPL-02 [Should] Load remote config, the current schedule and stream metadata in the background; fall back to the last cached schedule when offline.
+  SPL-03 [Should] Use the native OS launch screen so the first frame is instant; keep the branded splash under 2 seconds.
+  DECISION: Is a forced-update / maintenance-mode check required at launch?
+
+Screen 02 - Onboarding: genre picker [MVP (optional)]
+  Lightweight personalisation on first launch.
+  ONB-01 [Must] Let the user skip onboarding at any step.
+  ONB-02 [Should] Multi-select genres that rank "Up next" and Discover; stored on the device for guests.
+  ONB-03 [Should] Progress indicator for three steps: genres, follow shows, notifications.
+  ONB-04 [Should] Ask for notification permission in context (for example after the first follow), not on first launch.
+  ONB-05 [Must] Allow genre preferences to be changed later in Settings.
+  DECISION: Is personalisation worth including in v1, given the programming is curated by the station's producers?
+
+Screen 03 - Sign in / Create account [MVP]
+  Optional account for sync, follows and community features.
+  AUTH-01 [Must] Guest listening: live stream and on-demand playback need no account.
+  AUTH-02 [Must] Sign in with Apple, Google and email (Sign in with Apple is mandatory on iOS when other social logins are offered).
+  AUTH-03 [Should] Require an account only for follows, cross-device sync, chat and competitions.
+  AUTH-04 [Must] Link Terms and Privacy Policy and record the consent version accepted.
+  AUTH-05 [Should] Email sign-in that works with password managers or magic links.
+  DECISION: Identity provider: managed service (e.g. Firebase Auth, Auth0) or the website's existing user base?
+
+Screen 04 - Home / Live hub [MVP]
+  Landing screen that gets the user to live audio in one tap.
+  HOME-01 [Must] Live-now hero: LIVE badge, show title, host, time slot and one-tap play.
+  HOME-02 [Could] Show the current listener count.
+  HOME-03 [Must] "Up next" carousel driven by the schedule.
+  HOME-04 [Should] "Recently played" with resume position for on-demand episodes.
+  HOME-05 [Should] Search and notifications shortcuts in the header.
+  HOME-06 [Must] Persistent mini player above the tab bar on every tab; tap to expand.
+  HOME-07 [Must] Five-tab navigation: Live, Schedule, Discover, Library, Profile.
+  DECISION: Should the listener count be public? It needs stream analytics and a policy on low numbers.
+
+Screen 05 - Live player (full screen) [MVP]
+  Core listening experience for the live broadcast.
+  LIVE-01 [Must] Play/pause the live stream with background audio and lock-screen controls.
+  LIVE-02 [Must] Now-playing metadata: show, host and current track (artist and title) where available.
+  LIVE-03 [Must] Now / Next cards from the schedule, updating automatically at show changes.
+  LIVE-04 [Must] Handle audio interruptions (calls, other apps, headphones unplugged, Bluetooth, CarPlay) with clear auto-resume rules.
+  LIVE-05 [Must] Auto-reconnect with back-off when the network changes (Wi-Fi to cellular).
+  LIVE-06 [Should] Favourite the show, share a "listen live" link, open the sleep timer, cast / AirPlay.
+  LIVE-07 [Could] Timeshift: rewind within the current show (for example the last 30 to 60 minutes).
+  LIVE-08 [Could] Show the stream quality in use and an entry point to chat.
+  DECISION: Streaming technology (Icecast/Shoutcast or HLS), bitrates and any DVR window for timeshift.
+  DECISION: Where does track metadata come from (playout system, manual entry, automatic recognition)?
+
+Screen 06 - Schedule (weekly guide) [MVP]
+  Know what is on now and later, and get reminded.
+  SCH-01 [Must] Weekly schedule with a day selector, defaulting to today.
+  SCH-02 [Must] Show times in the user's local time zone and state the station time (Athens).
+  SCH-03 [Must] Highlight the live show with progress; dim finished shows.
+  SCH-04 [Should] Tap a slot to open the show page; past slots link to the archive when one exists.
+  SCH-05 [Should] "Remind me" bell per upcoming show, creating a local or push reminder.
+  SCH-06 [Should] Reflect last-minute schedule changes quickly (push, or refresh on open).
+  SCH-07 [Could] Genre tags and filter by genre or followed shows.
+  DECISION: What is the schedule's source today (website, calendar, playout system) and who maintains it?
+
+Screen 07 - Show detail [MVP]
+  Everything about one programme, including its archive.
+  SHOW-01 [Must] Cover art, host(s), genres, regular time slot and description.
+  SHOW-02 [Must] Episode archive list with date, duration and play.
+  SHOW-03 [Should] Follow a show (account required) to get live and new-episode alerts.
+  SHOW-04 [Should] "Remind me" for the next broadcast.
+  SHOW-05 [Should] Tabs: Episodes, About, Tracklist.
+  SHOW-06 [Should] Share a link to the show.
+  SHOW-07 [Could] Per-episode download for offline listening.
+  DECISION: Which shows publish archives, and what do the rights allow for on-demand and downloads?
+
+Screen 08 - On-demand episode player [MVP]
+  Playback of recorded shows, interviews and mixes.
+  EP-01 [Must] Play/pause, scrubber, elapsed and remaining time.
+  EP-02 [Must] Skip back 15 s / forward 30 s, also from headset and lock screen.
+  EP-03 [Should] Playback speed 0.75x to 2x.
+  EP-04 [Should] Resume where the user left off; synced for signed-in users.
+  EP-05 [Should] Sleep timer, download, share and add to queue from the player.
+  EP-06 [Could] Chapters / tracklist jump points when the metadata exists.
+  DECISION: Can the content team supply chapter markers, or are they out of scope?
+
+Screen 09 - Discover / Browse [MVP]
+  Browse content beyond what is live right now.
+  DISC-01 [Must] Search entry point at the top.
+  DISC-02 [Should] Editor's picks managed in the CMS (features, takeovers, new series).
+  DISC-03 [Should] Browse by genre tiles.
+  DISC-04 [Should] "New this week" list.
+  DISC-05 [Should] Align sections with the website: Interviews, 100.6 Takeover, Nostos Mix, Producers, Events, Competitions.
+  DISC-06 [Could] Mood chips (Focus, Late night, Sunday slow) mapped to content tags.
+  DISC-07 [Could] City channels row, only if more than one channel or stream exists.
+  DECISION: Final information architecture: mirror the website's sections, or the genre / mood model shown in the mock?
+
+Screen 10 - Search [MVP]
+  Find shows, episodes, tracks and hosts quickly.
+  SRCH-01 [Must] Free-text search across shows, episodes, tracks and hosts.
+  SRCH-02 [Must] Greek and Latin input treated equivalently (accents, diacritics, transliteration where feasible).
+  SRCH-03 [Must] No-results state with suggestions.
+  SRCH-04 [Should] Filter tabs: All, Shows, Episodes, Tracks, Hosts.
+  SRCH-05 [Should] Play, follow or save straight from a result row.
+  SRCH-06 [Could] Recent and trending searches on the empty state.
+  DECISION: Search backend: reuse the website's search or a hosted search service (e.g. Algolia, Typesense)?
+
+Screen 11 - Show tracklist [Phase 2]
+  What was played, with ways to save and follow up.
+  TRK-01 [Should] Timestamped tracklist for each show, live and archived.
+  TRK-02 [Should] Highlight the track currently playing.
+  TRK-03 [Should] Show whether a track was entered by the producer or identified automatically.
+  TRK-04 [Could] Like a track (account required) and add it to a personal playlist.
+  TRK-05 [Could] Open a track in Spotify, Apple Music, YouTube Music or Bandcamp through deep links.
+  TRK-06 [Could] Share or save the full tracklist.
+  DECISION: Who produces and maintains tracklist data? Are there rights implications in linking out?
+
+Screen 12 - Library [Phase 2]
+  Personal collection: followed shows, likes, downloads, history.
+  LIB-01 [Should] Tabs: Shows (followed), Liked, Downloads, History.
+  LIB-02 [Should] "Continue listening" card with progress.
+  LIB-03 [Should] Guests store data on the device; signed-in users sync across devices.
+  LIB-04 [Should] Saved shows grid.
+  LIB-05 [Could] Personal playlists: create, rename, delete.
+  DECISION: What exactly must sync across devices (follows, likes, history, playlists)?
+
+Screen 13 - Downloads / Offline [Phase 2]
+  Listen to episodes without a connection.
+  DL-01 [Should] Download episodes and show state: queued, downloading with %, paused, done.
+  DL-02 [Should] Storage used versus limit and per-item delete.
+  DL-03 [Should] Wi-Fi-only downloads, on by default.
+  DL-04 [Should] Resume interrupted downloads.
+  DL-05 [Could] Auto-download new episodes of followed shows.
+  DL-06 [Could] Option to delete episodes after playing.
+  DECISION: Is offline listening allowed under the rights agreements? Are DRM or expiry rules needed?
+
+Screen 14 - Queue / Up next (bottom sheet) [Phase 2]
+  Line up on-demand content.
+  Q-01 [Could] Queue of upcoming items with reorder, remove and clear.
+  Q-02 [Should] Autoplay recorded shows after the live show or the current episode.
+  Q-03 [Could] "Add to queue" from any episode row.
+
+Screen 15 - Sleep timer (bottom sheet) [MVP]
+  Stop playback automatically at night.
+  SLP-01 [Should] Presets: 5, 15, 30, 45 and 60 minutes.
+  SLP-02 [Should] "End of show" option, using the schedule's end time.
+  SLP-03 [Should] Remaining time shown on the player.
+  SLP-04 [Could] Fade volume out over the last 30 seconds.
+  SLP-05 [Could] Pause when Bluetooth or headphones disconnect.
+
+Screen 16 - Show chat and track requests [Phase 2]
+  Community around the live show.
+  CHAT-01 [Could] Per-show live chat with online count.
+  CHAT-02 [Could] Pinned now-playing strip and message reactions.
+  CHAT-03 [Could] "Request a track" routed to the show's producer.
+  CHAT-04 [Must] Moderation: report, block, profanity filter, rate limiting and moderator tools (mandatory if chat ships).
+  CHAT-05 [Should] Account required to post, with display-name rules.
+  DECISION: Build or buy (e.g. Stream, Sendbird)? Who moderates, and when?
+  DECISION: Child-safety and GDPR implications of user-generated content.
+
+Screen 17 - Notifications and reminders [MVP]
+  Timely, controllable alerts.
+  NOTIF-01 [Must] Per-type toggles, quiet hours, and respect for the OS permission state.
+  NOTIF-02 [Should] Live-now alert for followed shows.
+  NOTIF-03 [Should] Show reminders set from the schedule or show page.
+  NOTIF-04 [Should] New episode available and download finished.
+  NOTIF-05 [Should] Schedule-change notices.
+  NOTIF-06 [Could] Competition and event announcements.
+  NOTIF-07 [Could] In-app inbox with "Mark all read".
+  DECISION: Push provider (FCM / APNs / OneSignal) and who may send campaigns?
+
+Screen 18 - Profile and membership [MVP]
+  Account hub.
+  PROF-01 [Must] Sign out, and delete the account and data inside the app (App Store requirement when accounts exist).
+  PROF-02 [Should] Name, avatar and member info.
+  PROF-03 [Should] Competitions and events promo card linking to those sections.
+  PROF-04 [Should] Listening history; edit profile; help and feedback.
+  PROF-05 [Could] Listening stats (hours, shows followed, downloads) and connected devices.
+  DECISION: Competition entry: native form in the app, or link out to the website?
+
+Screen 19 - Settings [MVP]
+  Playback, data, appearance, accessibility and devices.
+  SET-01 [Must] Accessibility: honour system text size and reduce-motion, screen-reader labels, WCAG 2.2 AA contrast.
+  SET-02 [Must] Language (Greek / English), about, legal and app version.
+  SET-03 [Should] Stream quality (Auto / Standard / High) and data saver on cellular.
+  SET-04 [Should] Autoplay recorded shows; transcripts where available.
+  SET-05 [Should] CarPlay / Android Auto and Chromecast / AirPlay.
+  SET-06 [Could] Theme: dark by default, with system or light as options; crossfade for on-demand.
+  DECISION: Is a light theme needed, given the dark brand look on the website?
+
+Screen 20 - Lock screen, Live Activity and widgets [MVP (widgets Phase 2)]
+  Control audio without opening the app.
+  LOCK-01 [Must] System media controls (lock screen, notification shade, Control Center) with artwork and metadata.
+  LOCK-02 [Should] Show-reminder notifications on the lock screen.
+  LOCK-03 [Could] iOS Live Activity / Dynamic Island for the live show.
+  LOCK-04 [Could] Home-screen widgets: small "Live now" and medium "Up next".
+  DECISION: Minimum iOS / Android versions (Live Activities and widgets need recent OS levels)?
+
+Screen 21 - Edge states: offline, empty, error [MVP]
+  Predictable behaviour when things go wrong.
+  STATE-01 [Must] Offline banner that explains downloads are still available, with retry.
+  STATE-02 [Must] Empty states for Library and Search with a clear call to action.
+  STATE-03 [Must] Stream interruption: message, automatic retry, manual "Retry now".
+  STATE-04 [Should] Friendly, non-blaming copy in Greek and English; technical codes go to logs.
+
+CROSS-CUTTING REQUIREMENTS
+  Platforms: iOS and Android. Decision needed: native (Swift / Kotlin) or cross-platform (Flutter / React Native).
+  Performance: Proposed targets: first audio in under 3 s on 4G; reconnect in under 5 s; efficient background playback to protect battery.
+  Accessibility: WCAG 2.2 AA, VoiceOver / TalkBack, system text scaling, reduce motion. Note: white text on the brand red #ED2227 is about 4.3:1, slightly under 4.5:1. Options are bold or large text, or a slightly darker red for buttons.
+  Localisation: Greek and English from day one (content on the website is largely Greek); time zone handling for the schedule.
+  Privacy and compliance: GDPR / ePrivacy consent for analytics and notifications; in-app account deletion; policy for user-generated content.
+  Content and rights: Licensing for live streaming, on-demand, downloads and linking to third-party music services.
+  Analytics: Consent-based: listening minutes, unique listeners, retention, feature usage.
+  Operations: Crash and performance monitoring, remote config and feature flags, CMS roles for the programming team.
+  Integration: The website appears to run on WordPress with Elementor and the Sonaar audio plugin (seen in its public CSS). To be confirmed with the web team; if correct, shows and episodes may be reusable through its API.
+
+DECISIONS TO MAKE IN THE MEETING
+  1. MVP scope and phasing (proposal under "Proposed release plan at a glance").
+  2. Streaming stack, bitrates and whether timeshift is in scope.
+  3. Source of truth for schedule, shows, episodes, tracklists and who maintains them.
+  4. Whether an account is needed at all in v1, and the identity provider.
+  5. On-demand and download rights; any restrictions or expiry.
+  6. Chat and track requests: build or buy, moderation model, or defer.
+  7. Languages at launch (Greek, English) and content translation workflow.
+  8. Platforms, minimum OS versions, native versus cross-platform.
+  9. Monetisation: sponsorship, advertising or donations, if any.
+  10. Analytics, consent flow and push notification provider.
+  11. Timeline, budget and owners for design, build and content.
+
+Please send comments by [date].
+
+Thanks,
+[Your name]
+[Role / contact]

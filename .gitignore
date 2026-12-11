@@ -1,0 +1,289 @@
+
+# ==================================================
+# NODE.JS - REACT / REACT NATIVE
+# ==================================================
+
+# Dependencies
+node_modules/
+jspm_packages/
+bower_components/
+
+# Package manager files and caches
+.npm/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/install-state.gz
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Build outputs
+dist/
+build/
+out/
+coverage/
+
+# React / Next.js
+.next/
+.nuxt/
+.output/
+.vercel/
+.netlify/
+
+# React Native / Expo
+.expo/
+.expo-shared/
+web-build/
+ios/Pods/
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+*.keystore
+*.jks
+
+# Metro / Babel / bundler caches
+.metro-health-check*
+.metro-cache/
+.parcel-cache/
+.turbo/
+.cache/
+
+# TypeScript
+*.tsbuildinfo
+
+# ==================================================
+# .NET / ASP.NET CORE
+# ==================================================
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rtifacts/
+publish/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.cache
+
+# Visual Studio generated files
+GeneratedFiles/
+*.generated.cs
+*.g.cs
+*.g.i.cs
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/packages/
+
+# .NET test results
+TestResults/
+[Bb]uild[Ll]og.*
+
+# .NET publish profiles - may contain credentials
+*.PublishSettings
+*.pubxml.user
+
+# IIS / local development
+iisexpress/
+app_data/
+
+# ==================================================
+# IDEs AND EDITORS
+# ==================================================
+
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# JetBrains
+.idea/
+*.iml
+
+# Visual Studio
+*.sln.ide
+
+# ==================================================
+# OPERATING SYSTEM
+# ==================================================
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+*~
+.nfs*
+
+# ==================================================
+# ENVIRONMENT / SECRETS / CERTIFICATES
+# ==================================================
+
+.env
+.env.*
+!.env.example
+!.env.sample
+
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# User-specific configuration
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+
+# ==================================================
+# DATABASES / LOCAL DATA
+# ==================================================
+
+*.db
+*.sqlite
+*.sqlite3
+*.mdf
+*.ldf
+
+# ==================================================
+# TEMPORARY FILES
+# ==================================================
+
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.swo
+*.orig
+*.pid
+*.pid.lock
+
+# ==================================================
+# TESTING / REPORTS
+# ==================================================
+
+.nyc_output/
+playwright-report/
+test-results/
+junit.xml
+
+# ==================================================
+# MISCELLANEOUS
+# ==================================================
+
+coverage/
+.eslintcache
+.stylelintcache
+```
+
+## Recommended solution structure
+
+For example:
+
+```text
+MySolution/
+│
+├── .gitignore
+├── README.md
+│
+├── frontend/
+│   ├── react-app/
+│   │   ├── package.json
+│   │   └── src/
+│   │
+│   └── react-native-app/
+│       ├── package.json
+│       ├── app.json
+│       ├── android/
+│       ├── ios/
+│       └── src/
+│
+└── backend/
+    └── MyDotNetProject/
+        ├── MyDotNetProject.csproj
+        ├── Program.cs
+        ├── Controllers/
+        └── appsettings.json
+```
+
+## Important .NET consideration
+
+I intentionally excluded:
+
+```gitignore
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+```
+
+However, keep the following files committed:
+
+- `appsettings.json`
+- `appsettings.Production.json` (if it contains no secrets)
+- `*.csproj`
+- `*.sln` / `*.slnx`
+- `global.json`
+- `Directory.Build.props`
+- `Directory.Packages.props`
+- `NuGet.config` (provided it contains no credentials)
+
+**Important:** If `appsettings.Development.json` is already tracked, adding it to `.gitignore` will not stop Git from tracking it. You must remove it from the index explicitly.
+
+## Apply and verify
+
+From the solution root:
+
+```bash
+git add .gitignore
+git add .
+git status
+```
+
+To inspect which files are ignored:
+
+```bash
+git status --ignored
+```
+
+To verify a specific file:
+
+```bash
+git check-ignore -v frontend/react-app/node_modules/example
+```
+
+**My recommendation:** Keep one root `.gitignore` for this monorepo-style solution. Add project-specific `.gitignore` files only if individual projects have additional requirements.
